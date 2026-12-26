@@ -43,6 +43,7 @@ export type TabParamList = {
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList>;
   Settings: NavigatorScreenParams<SettingsStackParamList>;
+  Privacy: undefined;
   ScoreCard: { titleId: string; mediaType: 'movie' | 'tv' };
   WatchMark: { titleId: string; markId?: number; rating?: number };
 };

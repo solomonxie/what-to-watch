@@ -1,5 +1,11 @@
 import { Linking } from 'react-native';
 
+export const SOURCE_URL = 'https://github.com/solomonxie/what-to-watch';
+
+export function openSourceCode() {
+  Linking.openURL(SOURCE_URL).catch(() => {});
+}
+
 // TMDB doesn't expose platform-native title ids, so streaming links open the
 // platform's own search for the title (universal links hand off to the app).
 const PLATFORM_SEARCH: Record<string, (q: string) => string> = {

@@ -7,7 +7,7 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, type NavigationProp } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { getApiKey } from '../../secureStorage/apiKeyStore';
 import { PLATFORMS, DEFAULT_REGION } from '../../config/platforms';
@@ -21,7 +21,11 @@ import { CSV_COLUMNS } from '../../libraryImport/formats';
 import { useImportExport } from './useImportExport';
 import { isDemo, useDataStore } from '../../demo/demoMode';
 import { resetDemoData, switchDataStore } from '../../demo/dataStore';
-import type { SettingsStackParamList } from '../../navigation/types';
+import type {
+  RootStackParamList,
+  SettingsStackParamList,
+} from '../../navigation/types';
+import { openSourceCode } from '../../config/links';
 import { genreLabel } from '../../config/taxonomy';
 import { getLanguage, saveLanguage, t, type Language } from '../../i18n';
 
@@ -252,6 +256,18 @@ export function SettingsScreen({ navigation }: Props) {
             onPress={switching ? undefined : confirmReset}
           />
         ) : null}
+      </GroupedSection>
+
+      <GroupedSection footer={t('What to Watch is open source.')}>
+        <Row
+          label={t('Privacy')}
+          onPress={() =>
+            navigation
+              .getParent<NavigationProp<RootStackParamList>>()
+              ?.navigate('Privacy')
+          }
+        />
+        <Row label={t('Source code')} onPress={openSourceCode} />
       </GroupedSection>
     </ScrollView>
   );

@@ -9,9 +9,12 @@ import {
   DarkTheme,
   DefaultTheme,
   NavigationContainer,
+  useNavigationContainerRef,
 } from '@react-navigation/native';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { linking } from './src/navigation/linking';
+import type { RootStackParamList } from './src/navigation/types';
+import { needsPrivacyNote } from './src/screens/privacy/PrivacyScreen';
 import { useSettingsStore } from './src/state/settingsStore';
 import {
   restoreOnFreshInstall,
@@ -45,6 +48,15 @@ export function AppRoot() {
     startSpotlightSync();
   }, []);
 
+  const navigation = useNavigationContainerRef<RootStackParamList>();
+  const showPrivacyNote = () => {
+    needsPrivacyNote()
+      .then(needed => {
+        if (needed) navigation.navigate('Privacy');
+      })
+      .catch(() => {});
+  };
+
   if (!ready) return null;
 
   return (
@@ -52,6 +64,8 @@ export function AppRoot() {
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <NavigationContainer
         key={generation}
+        ref={navigation}
+        onReady={showPrivacyNote}
         linking={linking}
         theme={isDarkMode ? DarkTheme : DefaultTheme}
       >

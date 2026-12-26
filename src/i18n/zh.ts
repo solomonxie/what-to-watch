@@ -394,4 +394,23 @@ export const zh: Record<string, string> = {
   Settings: '设置',
   Done: '完成',
   'iCloud Backups': 'iCloud 备份',
+  // Privacy note
+  Privacy: '隐私',
+  'Source code': '源代码',
+  'What to Watch is open source.': 'What to Watch 是开源应用。',
+  'Your watch list\nlives on this phone': '你的片单\n就在这部手机上',
+  'No account, no ads, no tracking.': '无需账号，没有广告，不追踪。',
+  'Kept on your device': '保存在你的设备上',
+  'Your lists and ratings are stored here. There are no What to Watch servers.':
+    '你的片单和评分就存在这里。What to Watch 没有任何服务器。',
+  'Your own iCloud': '你自己的 iCloud',
+  'Backup to your iCloud Drive is on by default when available. Turn it off in Settings anytime.':
+    'iCloud 云盘可用时，默认备份到你自己的云盘。可随时在“设置”中关闭。',
+  'Movie lookups': '影视信息查询',
+  'With your own TMDB key, what you search, open or import is looked up on TMDB, and posters load from it. An OMDb key also sends OMDb the IDs of titles you open.':
+    '使用你自己的 TMDB 密钥时，你搜索、打开或导入的内容会向 TMDB 查询，海报也从 TMDB 加载。添加 OMDb 密钥后，你打开的影片编号还会发给 OMDb。',
+  'Open source': '开源',
+  'Anyone can read the code and check these promises.':
+    '任何人都可以查看代码，验证这些承诺。',
+  'Got it': '知道了',
 };

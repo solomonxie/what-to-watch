@@ -15,6 +15,7 @@ import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { ApiKeyScreen } from '../screens/settings/ApiKeyScreen';
 import { RegionScreen } from '../screens/settings/RegionScreen';
 import { ICloudBackupsScreen } from '../screens/settings/ICloudBackupsScreen';
+import { PrivacyScreen } from '../screens/privacy/PrivacyScreen';
 import { TasteScreen } from '../screens/taste/TasteScreen';
 import { AddFacetScreen } from '../screens/taste/AddFacetScreen';
 import { SearchScreen } from '../screens/search/SearchScreen';
@@ -210,6 +211,11 @@ export function RootNavigator() {
       <Root.Screen
         name="Settings"
         component={SettingsNavigator}
+        options={{ presentation: 'modal' }}
+      />
+      <Root.Screen
+        name="Privacy"
+        component={PrivacyScreen}
         options={{ presentation: 'modal' }}
       />
       <Root.Screen
