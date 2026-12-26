@@ -239,7 +239,7 @@ describe('iCloud safety rules', () => {
     );
   });
 
-  it('keeps 30 days of files plus one per month for 12 months', () => {
+  it('keeps 7 days of files plus one per month for 3 months', () => {
     const days = Array.from({ length: 400 }, (_, i) => {
       const d = new Date(2026, 8, 26 - i);
       const key = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(
@@ -255,10 +255,9 @@ describe('iCloud safety rules', () => {
     const expired = selectExpiredICloud([...days, ...burst]);
     const kept = [...days, ...burst].filter(n => !expired.includes(n));
     // A same-day burst doesn't use up days.
-    expect(kept.filter(n => n.startsWith('202609'))).toContain(days[25]);
-    expect(new Set(kept.map(n => n.slice(0, 8))).size).toBe(30 + 12);
+    expect(kept.filter(n => n.startsWith('202609'))).toContain(days[6]);
+    expect(new Set(kept.map(n => n.slice(0, 8))).size).toBe(7 + 3);
     expect(kept).toEqual(expect.arrayContaining(burst));
-    expect(kept.some(n => n.startsWith('2025'))).toBe(true);
     expect(expired).toContain(days[399]);
   });
 

@@ -243,12 +243,12 @@ export function iCloudFileName(
   return `${dayKey(now)}-${time}-what-to-watch.zip`;
 }
 
-export const ICLOUD_DAYS = 30;
-export const ICLOUD_MONTHS = 12;
+export const ICLOUD_DAYS = 7;
+export const ICLOUD_MONTHS = 3;
 
 /**
- * iCloud retention: every file from the newest 30 days that have one, plus
- * the newest file of each of the 12 newest months before that. Counting days,
+ * iCloud retention: every file from the newest 7 days that have one, plus
+ * the newest file of each of the 3 newest months before that. Counting days,
  * not files, so a burst of writes can't push good days out.
  */
 export function selectExpiredICloud(
